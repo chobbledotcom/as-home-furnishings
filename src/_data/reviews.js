@@ -30,7 +30,7 @@ const isReview = (review) =>
   typeof review.date === "string" &&
   review.date !== "" &&
   Number.isInteger(review.rating) &&
-  review.rating >= 1 &&
+  review.rating >= 4 &&
   review.rating <= 5 &&
   typeof review.url === "string";
 

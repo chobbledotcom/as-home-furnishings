@@ -121,7 +121,7 @@ const isReview = (review) =>
   review.name !== "" &&
   review.content !== "" &&
   review.date !== "" &&
-  review.rating >= 1 &&
+  review.rating >= 4 &&
   review.rating <= 5 &&
   isHttps(review.url);
 
