@@ -1,0 +1,50 @@
+{% if reviews.size > 0 %}
+<div class="masonry-container">
+  {% for review in reviews %}
+    <article class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" aria-hidden="true">{{ review.initials }}</div>
+        <div class="review-info">
+          <div class="review-author">{{ review.name | escape }}</div>
+          <div class="review-meta">
+            {% if review.source == "facebook" %}
+              {% if review.rating >= 4 %}
+                <span class="recommended-badge">👍 Recommends</span>
+              {% else %}
+                <span class="not-recommended-badge">Does not recommend</span>
+              {% endif %}
+            {% else %}
+              <span class="star-rating" role="img" aria-label="{{ review.rating }} out of 5 stars">
+                {% for i in (1..5) %}<span class="star {% if i <= review.rating %}filled{% else %}empty{% endif %}" aria-hidden="true">★</span>{% endfor %}
+              </span>
+            {% endif %}
+            {% if review.url %}
+              <a class="review-date" href="{{ review.url | escape }}" target="_blank" rel="nofollow noopener noreferrer">{{ review.date | date: "%d %B %Y" }}</a>
+            {% else %}
+              <span class="review-date">{{ review.date | date: "%d %B %Y" }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="review-content">{{ review.content | escape | newline_to_br }}</div>
+    </article>
+  {% endfor %}
+</div>
+
+<noscript>
+  <style>
+    .masonry-container .review-card {
+      position: static;
+      visibility: visible;
+      margin-bottom: 20px;
+    }
+  </style>
+</noscript>
+
+<script src="/assets/js/masonry.js"></script>
+{% else %}
+<p>
+  No reviews have been imported yet. Read them on
+  <a href="{{ site.socials.Facebook }}" rel="noopener">Facebook</a>.
+</p>
+{% endif %}

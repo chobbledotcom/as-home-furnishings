@@ -790,3 +790,131 @@ footer a {
     flex: 0 1 calc(50% - 1rem);
   }
 }
+
+/* Review masonry layout (ported from google-reviews-iframe) */
+.masonry-container {
+  position: relative;
+  width: 100%;
+  margin: 2rem 0;
+
+  .review-card {
+    position: absolute;
+    will-change: transform;
+    visibility: hidden;
+  }
+
+  &.masonry-ready .review-card {
+    visibility: visible;
+  }
+}
+
+.review-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e1e5e9;
+  contain: layout paint style;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 12px;
+  height: 48px;
+}
+
+.review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.review-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-author {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+  height: 16px;
+}
+
+.star-rating {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+.star.filled {
+  color: #f39c12;
+}
+
+.star.empty {
+  color: #ddd;
+}
+
+.review-date {
+  font-size: 12px;
+  color: #888;
+}
+
+a.review-date {
+  color: #888;
+  text-decoration: none;
+}
+
+.review-content {
+  color: #444;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.recommended-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1877f2;
+  font-weight: 500;
+  font-size: 10px;
+}
+
+.not-recommended-badge {
+  color: #666;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .review-card {
+    padding: 10px;
+    box-shadow: none;
+  }
+}

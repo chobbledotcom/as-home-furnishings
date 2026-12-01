@@ -12,7 +12,7 @@ order: 2
 
 ## Hi, we're Andy and Sally!
 
-We are a family run business working from our large furniture showroom in Barton-upon-Humber. Our aim is to provide quality beds, mattresses, top brand sofas and new furniture at affordable prices, along with friendly and personal service.
+We are a family run business working from our large furniture showroom in Barton-upon-Humber. You can also follow us on [Facebook]({{ site.socials.Facebook }}). Our aim is to provide quality beds, mattresses, top brand sofas and new furniture at affordable prices, along with friendly and personal service.
 
 We also offer a house removals and business relocation service. Our house clearance, commercial property clearance and auction services cover Scunthorpe, North Lincolnshire and surrounding areas.
 

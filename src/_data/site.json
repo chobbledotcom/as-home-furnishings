@@ -1,5 +1,9 @@
 {
 	"name": "AS Home Furnishings",
 	"formspark_id": "yeFgGk0up",
-	"url": "https://www.ashomefurnishings.co.uk"
+	"url": "https://www.ashomefurnishings.co.uk",
+	"google_place_id": "ChIJ7ddDvG7reEgRyXoNrBw-Tms",
+	"socials": {
+		"Facebook": "https://www.facebook.com/andyandsally/"
+	}
 }

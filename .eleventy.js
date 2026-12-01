@@ -10,6 +10,7 @@ module.exports = async function (eleventyConfig) {
 
   eleventyConfig.addPlugin(EleventyRenderPlugin);
   eleventyConfig.addWatchTarget("./src/**/*");
+  eleventyConfig.addWatchTarget("./src/reviews");
 
   // Configure SCSS compilation
   configureScss(eleventyConfig);

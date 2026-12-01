@@ -4,6 +4,7 @@
 	"scripts": {
 		"build": "eleventy",
 		"serve": "eleventy --serve",
+		"fetch-reviews": "node scripts/fetch-reviews.js",
 		"format": "prettier --write _site/**/*.html",
 		"format:check": "prettier --check _site/**/*.html"
 	},

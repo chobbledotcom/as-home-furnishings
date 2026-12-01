@@ -27,3 +27,11 @@ This repository contains the website for A&S Home Furnishings.
 - Run `npm run serve` to preview the site locally
 - Run `npm run build` to build the site for production
 - Run `bin/lint` to format code with Biome
+- Run `npm run fetch-reviews` to import Google and Facebook reviews (needs `APIFY_API_TOKEN`)
+
+Google and Facebook reviews are imported weekly by the `Fetch Reviews` GitHub
+Actions workflow and committed to `src/reviews/`. Add an `APIFY_API_TOKEN`
+repository secret for the workflow to run.
+
+`src/assets/js/masonry.js` is the bundled `dist/masonry.js` from
+`google-reviews-iframe`; it lays out the review cards on the Reviews page.

@@ -29,6 +29,8 @@ No job is too big or too small for us to undertake. Feel free to get in touch wi
 
 **Address:** A & S Home Furnishings Barton-upon-Humber North Lincolnshire
 
+**Facebook:** [Andy and Sally on Facebook]({{ site.socials.Facebook }})
+
 **Opening Hours:** Tuesday- Saturday: 9am - 5pm Sunday and Monday: Closed
 
 ### Get In Touch

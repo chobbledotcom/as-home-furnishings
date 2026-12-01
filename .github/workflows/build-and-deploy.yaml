@@ -3,6 +3,9 @@ name: Build and Deploy to Bunny CDN
 on:
   push:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Fetch Reviews"]
+    types: [completed]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -12,6 +15,7 @@ jobs:
   build:
     name: Build Site
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,7 +51,7 @@ jobs:
     name: Deploy to Bunny CDN
     needs: build
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run'
     steps:
       - name: Download built site
         uses: actions/download-artifact@v4
